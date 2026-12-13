@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>FeedHarvest</title>
+<link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <section class="card">
+    <div class="type" id="pageType">Checking page…</div>
+    <div class="name" id="pageName"></div>
+    <button class="link" id="sortNew" hidden>Sort this group by newest posts</button>
+    <button class="primary wide" id="openFb" hidden>Open Facebook</button>
+    <div class="actions">
+      <button class="primary" id="start" disabled>Scrape</button>
+      <button id="stop" disabled>Stop</button>
+    </div>
+    <div class="status" id="status">Idle.</div>
+    <div class="alert" id="alert" hidden></div>
+  </section>
+
+  <section class="card">
+    <h2>Collected</h2>
+    <div class="stats">
+      <div><b id="nPosts">0</b><span>posts</span></div>
+      <div><b id="nComments">0</b><span>comments</span></div>
+      <div><b id="nDone">0</b><span>posts with comments</span></div>
+    </div>
+    <div class="grid2">
+      <button id="expPostsCsv">Posts CSV</button>
+      <button id="expCommentsCsv">Comments CSV</button>
+      <button id="expJson">All as JSON</button>
+      <button id="clear" class="danger">Clear data</button>
+    </div>
+  </section>
+
+  <details open>
+    <summary>Limits</summary>
+    <label>Max posts per run <input type="number" id="maxPosts" min="0"></label>
+    <label>Max comments per post <input type="number" id="maxComments" min="0"></label>
+    <label>Max run time (minutes) <input type="number" id="maxMinutes" min="0"></label>
+    <label>Stop at posts older than <input type="date" id="since"></label>
+    <p class="hint">0 or empty means no limit. The date limit only works when the feed is sorted newest first.</p>
+  </details>
+
+  <details>
+    <summary>Speed</summary>
+    <label>Delay between clicks (s)
+      <span class="range"><input type="number" id="clickMin" min="0.3" step="0.1"> – <input type="number" id="clickMax" min="0.3" step="0.1"></span>
+    </label>
+    <label>Delay between scrolls (s)
+      <span class="range"><input type="number" id="scrollMin" min="1" step="0.5"> – <input type="number" id="scrollMax" min="1" step="0.5"></span>
+    </label>
+    <p class="hint">A random delay in each range is used. Slower is safer: Facebook can limit accounts that act too fast.</p>
+  </details>
+
+  <details>
+    <summary>Post filters</summary>
+    <label>Must contain any of <input type="text" id="include" placeholder="price, discount"></label>
+    <label>Must not contain <input type="text" id="exclude" placeholder="giveaway"></label>
+    <label>Min reactions <input type="number" id="minReactions" min="0"></label>
+    <label>Min comments <input type="number" id="minComments" min="0"></label>
+    <label class="check"><input type="checkbox" id="skipSponsored"> Skip sponsored posts</label>
+    <label class="check"><input type="checkbox" id="seeMore"> Expand "See more" text</label>
+    <p class="hint">Keywords are comma separated and not case sensitive.</p>
+  </details>
+
+  <details>
+    <summary>Comment options</summary>
+    <label class="check"><input type="checkbox" id="allComments"> Switch sort to "All comments"</label>
+    <label class="check"><input type="checkbox" id="includeReplies"> Include replies</label>
+  </details>
+
+  <details>
+    <summary>General</summary>
+    <label class="check"><input type="checkbox" id="showPrompt"> Ask to scrape when I open a Facebook page</label>
+  </details>
+
+  <details>
+    <summary>Batch: comments of collected posts</summary>
+    <p class="hint">Opens each collected post in a new tab, one at a time, and scrapes its comments. Keep this panel open while it runs.</p>
+    <label>Only posts with at least <input type="number" id="batchMinComments" min="0"> comments</label>
+    <label>Max posts in batch <input type="number" id="batchMax" min="0"></label>
+    <label>Pause between posts (s)
+      <span class="range"><input type="number" id="batchPauseMin" min="5"> – <input type="number" id="batchPauseMax" min="5"></span>
+    </label>
+    <label class="check"><input type="checkbox" id="batchSkipDone"> Skip posts already done</label>
+    <div class="actions"><button class="primary" id="batchStart">Start batch</button></div>
+    <div class="status" id="batchStatus"></div>
+  </details>
+
+  <section class="card">
+    <h2>Activity</h2>
+    <div class="log" id="log"></div>
+  </section>
+
+  <script src="sidepanel.js"></script>
+</body>
+</html>
