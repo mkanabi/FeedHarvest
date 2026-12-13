@@ -1,0 +1,6 @@
+# Build output
+dist/
+
+# Store and policy drafts (kept local)
+PRIVACY.md
+STORE_LISTING.md
